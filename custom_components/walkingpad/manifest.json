@@ -1,15 +1,6 @@
 {
   "domain": "walkingpad",
   "name": "WalkingPad Treadmill",
-  "version": "1.0.0",
-  "codeowners": ["@sirfergy"],
-  "config_flow": true,
-  "dependencies": ["bluetooth_adapters"],
-  "documentation": "https://github.com/sirfergy/HomeAssistantWalkingPad",
-  "integration_type": "device",
-  "iot_class": "local_push",
-  "issue_tracker": "https://github.com/sirfergy/HomeAssistantWalkingPad/issues",
-  "requirements": ["bleak-retry-connector>=3.4.0"],
   "bluetooth": [
     {
       "connectable": true,
@@ -19,5 +10,14 @@
       "connectable": true,
       "local_name": "PitPat*"
     }
-  ]
+  ],
+  "codeowners": ["@sirfergy"],
+  "config_flow": true,
+  "dependencies": ["bluetooth_adapters"],
+  "documentation": "https://github.com/sirfergy/HomeAssistantWalkingPad",
+  "integration_type": "device",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/sirfergy/HomeAssistantWalkingPad/issues",
+  "requirements": ["bleak-retry-connector>=3.4.0"],
+  "version": "1.0.0"
 }
