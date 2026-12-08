@@ -7,17 +7,21 @@ on:
     - cron: "0 0 * * *"
   workflow_dispatch:
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ (github.event_name == 'pull_request' || github.event_name == 'push') && (github.event.pull_request.number || github.ref) || github.run_id }}
+  cancel-in-progress: true
+
 jobs:
   hassfest:
     name: Hassfest
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux, X64, linux-vm, ubuntu24]
     steps:
       - uses: actions/checkout@v4
       - uses: home-assistant/actions/hassfest@master
 
   hacs:
     name: HACS
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux, X64, linux-vm, ubuntu24]
     steps:
       - uses: actions/checkout@v4
       - uses: hacs/action@main
@@ -27,7 +31,7 @@ jobs:
 
   protocol-tests:
     name: Protocol tests
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux, ARM64, linux-container]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
